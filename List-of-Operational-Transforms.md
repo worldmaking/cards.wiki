@@ -23,4 +23,8 @@ Personal history data
 - database of copies
 - thinking-process-edits, e.g. browsing library
 
-
+References:
+- https://github.com/JoshData/jot
+- https://github.com/quilljs/delta
+- https://github.com/ottypes/docs
+- https://github.com/ottypes/json0
