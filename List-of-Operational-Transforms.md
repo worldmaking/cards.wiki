@@ -77,7 +77,13 @@ Notes:
 - Every op should be invertible (this means, del needs an argument for what is being deleted)
 - When two people make simultaneous edits, these need to be merged; one must be rebased against the other first to make it compatible for merge -- i.e. to resolve conflicts automatically as much as possible
 
-- Conflict examples:
+- Conflicts that the system should never allow to happen:
+   - use of a path that doesn't exist (except for creating new objects)
+   - similar: leaving a path reference dangling (leaving a ref after deleting what is referenced)
+   - duplicate path (new object with existing name (not a replace))
+   - newconnect to path that doesn't exist
+
+Conflicts that the system should properly resolve:
    - a `repath` in one would need to repath the other delta to match before merging
    - if we both add objects with the same path, one will need to be repathed
    - a `del-node` in one might need to `del-arc` in the other
