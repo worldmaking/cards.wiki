@@ -43,12 +43,13 @@ Schema of a graph
 // data representation of a graph for the sake of rendering etc. convenience
 graph = {
   nodes: {
-    a: { pos:[10, 10], fun:"noise", attrs:{} },
-    b: { pos:[10, 50], fun:"dac", attrs:{} },
+    a: { pos:[10, 10], type:"noise", attrs:{} },
+    b: { pos:[10, 50], type:"dac", attrs:{} },
     // sub-group:
     child: {
+      pos: [50, 50], type:"group", attrs: {},
       nodes: {
-        a: { pos:[10, 10], fun:"beep", attrs:{} },
+        a: { pos:[10, 10], type:"beep", attrs:{} },
       },
     }
   },
