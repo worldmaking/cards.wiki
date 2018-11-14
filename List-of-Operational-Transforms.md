@@ -6,6 +6,7 @@ Minimal set of edit deltas:
 System deltas:
 - sequence (just a list of operations)
 - repath { oldpath, newpath }
+- uniquify used names constistently (e.g. when pasting a copy of a scene)
 - snapshot { copy of current graph, previous history ref? }
 
 More edit deltas to implement later:
