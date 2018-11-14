@@ -1,6 +1,6 @@
 Minimal
 - new (op, funcall) / del 
-- repath
+- repath { oldpath, newpath }
 - move obj [t, r, s] / unmove
 - connect / disconnect
 - sequence (just a list of operations)
