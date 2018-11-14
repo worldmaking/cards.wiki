@@ -2,9 +2,9 @@ Minimal set of edit deltas:
 - new (op, funcall) / del 
 - move obj [t, r, s] / unmove
 - connect / disconnect
-- sequence (just a list of operations)
 
 System deltas:
+- sequence (just a list of operations)
 - repath { oldpath, newpath }
 - snapshot { copy of current graph, previous history ref? }
 
