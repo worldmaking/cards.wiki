@@ -1,5 +1,6 @@
 Minimal
 - new (op, funcall) / del 
+- rename (re-path)
 - move obj [t, r, s] / unmove
 - connect / disconnect
 - sequence (just a list of operations)
