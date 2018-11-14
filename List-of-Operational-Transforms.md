@@ -5,6 +5,7 @@ Minimal
 
 Later
 - obj: attr change / change back [runtime vs. static attrs?]
+- add to numeric value attr (e.g. knob twiddle)
 - expose-outside-patcher (attr?) / hide
 - new abstraction-fundef [from card?]  / del abstraction
 - group [group? group+comment?] / deencapsulate-ungroup
@@ -34,6 +35,7 @@ Schema of a graph
 - list of arcs (from-path, to-path)
 
 ```javascript
+// data representation of a graph for the sake of rendering etc. convenience
 graph = {
   nodes: {
     a: { path:"a", pos:[10, 10], attrs:{} },
@@ -48,9 +50,15 @@ graph = {
 Can translate from/to the above and below:
 
 ```javascript
+// list of edit operations (in order) to create a graph
+// each edit is potentially rebase-able (mainly in terms of path changes)
 edits = [
   { op:"newnode", path:"a", pos:[10,10] },
   { op:"newnode", path:"b", pos:[10,50] },
   { op:"connect", paths: ["a", "b"] },
 ];
 ```
+
+Notes:
+- Rebasing by path, rather than character position, so that graph structure changes can be captured.
+- Every op should be invertible (this means, del needs an argument for what is being deleted)
