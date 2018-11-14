@@ -76,6 +76,7 @@ Notes:
 - Rebasing by path, rather than character position, so that graph structure changes can be captured.
 - Every op should be invertible (this means, del needs an argument for what is being deleted)
 - When two people make simultaneous edits, these need to be merged; one must be rebased against the other first to make it compatible for merge -- i.e. to resolve conflicts automatically as much as possible
+- may want to add hash or some kind of unique id to each delta?
 
 Conflicts that the system should never allow to happen:
    - use of a path that doesn't exist (except for creating new objects)
