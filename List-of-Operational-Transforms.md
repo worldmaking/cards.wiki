@@ -67,8 +67,11 @@ Can translate from/to the above and below:
 // list of delta (edit) operations (in order) to create a graph
 // each delta is potentially rebase-able (mainly in terms of path changes)
 deltas = [
-  [{ op:"newnode", path:"a", pos:[10,10] }, { op:"newnode", path:"b", pos:[10,50] }],
+  [{ op:"newnode", path:"a", kind:"noise", pos:[10,10] }, { op:"newnode", path:"b", kind:"dac", pos:[10,50] }],
   { op:"connect", paths: ["a", "b"] },
+  { op:"newgroup", path:"child", pos:[50,50] },
+  { op:"newnode", path:"child/a", kind:"beep", pos:[10,10] },
+  { op:"connect", paths: ["child/a", "b"] }
 ];
 ```
 
