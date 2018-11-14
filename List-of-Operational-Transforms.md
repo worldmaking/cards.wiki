@@ -1,11 +1,14 @@
-Minimal
+Minimal set of edit deltas:
 - new (op, funcall) / del 
-- repath { oldpath, newpath }
 - move obj [t, r, s] / unmove
 - connect / disconnect
 - sequence (just a list of operations)
 
-Later
+System deltas:
+- repath { oldpath, newpath }
+- snapshot { copy of current graph, previous history ref? }
+
+More edit deltas to implement later:
 - obj: attr change / change back [runtime vs. static attrs?]
 - add to numeric value attr (e.g. knob twiddle)
 - expose-outside-patcher (attr?) / hide
