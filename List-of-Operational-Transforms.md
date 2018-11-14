@@ -43,11 +43,19 @@ Schema of a graph
 // data representation of a graph for the sake of rendering etc. convenience
 graph = {
   nodes: {
-    a: { path:"a", pos:[10, 10], attrs:{} },
-    b: { path:"b", pos:[10, 50], attrs:{} },
+    a: { pos:[10, 10], fun:"noise", attrs:{} },
+    b: { pos:[10, 50], fun:"dac", attrs:{} },
+    // sub-group:
+    child: {
+      nodes: {
+        a: { pos:[10, 10], fun:"beep", attrs:{} },
+      },
+    }
   },
   arcs: [
-    ["a", "b"],   // or { from: "a", to: "b" }
+    // from, to (, attrs?)
+    ["a", "b"],
+    ["child/a", "b"]
   ]
 };
 ```
@@ -66,9 +74,14 @@ deltas = [
 Notes:
 - Rebasing by path, rather than character position, so that graph structure changes can be captured.
 - Every op should be invertible (this means, del needs an argument for what is being deleted)
+- When two people make simultaneous edits, these need to be merged; one must be rebased against the other first to make it compatible for merge -- i.e. to resolve conflicts automatically as much as possible
 
-Composing (merging, rebasing)
-- When two people make simultaneous edits, these need to be merged; one must be rebased against the other first to make it compatible for merge.
-- For example, a `repath` in one would need to repath the other delta to match before merging
-- For example, a `del-node` in one might need to `del-arc` in the other
+- Conflict examples:
+   - a `repath` in one would need to repath the other delta to match before merging
+   - if we both add objects with the same path, one will need to be repathed
+   - a `del-node` in one might need to `del-arc` in the other
+   - both import same lib (just keep one)
+   - remove lib might invalidate use of ops in another
+   - redefine abstraction may invalidate use of abstraction in another
+
 - A compose() of two or more deltas might also perform compression, to reduce the overall delta count, rather like a snapshot (though the original history may still be stored elsewhere)
