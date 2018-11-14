@@ -51,9 +51,9 @@ graph = {
 Can translate from/to the above and below:
 
 ```javascript
-// list of edit operations (in order) to create a graph
-// each edit is potentially rebase-able (mainly in terms of path changes)
-edits = [
+// list of delta (edit) operations (in order) to create a graph
+// each delta is potentially rebase-able (mainly in terms of path changes)
+deltas = [
   { op:"newnode", path:"a", pos:[10,10] },
   { op:"newnode", path:"b", pos:[10,50] },
   { op:"connect", paths: ["a", "b"] },
@@ -63,3 +63,4 @@ edits = [
 Notes:
 - Rebasing by path, rather than character position, so that graph structure changes can be captured.
 - Every op should be invertible (this means, del needs an argument for what is being deleted)
+- A compose() of two or more deltas might perform compression, to reduce the overall delta count, rather like a snapshot (though the original history may still be stored elsewhere)
