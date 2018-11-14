@@ -28,3 +28,19 @@ References:
 - https://github.com/quilljs/delta
 - https://github.com/ottypes/docs
 - https://github.com/ottypes/json0
+
+Schema of a graph
+- list of nodes (path, position, attrs)
+- list of arcs (from-path, to-path)
+
+```javascript
+graph = {
+  nodes: {
+    a: { path:"a", pos:[10, 10], attrs:{} },
+    b: { path:"b", pos:[10, 50], attrs:{} },
+  },
+  arcs: [
+    ["a", "b"],   // or { from: "a", to: "b" }
+  ]
+};
+```
