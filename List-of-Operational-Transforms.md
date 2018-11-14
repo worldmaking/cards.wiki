@@ -2,6 +2,7 @@ Minimal
 - new (op, funcall) / del 
 - move obj [t, r, s] / unmove
 - connect / disconnect
+- sequence (just a list of operations)
 
 Later
 - obj: attr change / change back [runtime vs. static attrs?]
