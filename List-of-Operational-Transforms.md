@@ -44,3 +44,13 @@ graph = {
   ]
 };
 ```
+
+Can translate from/to the above and below:
+
+```javascript
+edits = [
+  { op:"newnode", path:"a", pos:[10,10] },
+  { op:"newnode", path:"b", pos:[10,50] },
+  { op:"connect", paths: ["a", "b"] },
+];
+```
