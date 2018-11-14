@@ -66,4 +66,9 @@ deltas = [
 Notes:
 - Rebasing by path, rather than character position, so that graph structure changes can be captured.
 - Every op should be invertible (this means, del needs an argument for what is being deleted)
-- A compose() of two or more deltas might perform compression, to reduce the overall delta count, rather like a snapshot (though the original history may still be stored elsewhere)
+
+Composing (merging, rebasing)
+- When two people make simultaneous edits, these need to be merged; one must be rebased against the other first to make it compatible for merge.
+- For example, a `repath` in one would need to repath the other delta to match before merging
+- For example, a `del-node` in one might need to `del-arc` in the other
+- A compose() of two or more deltas might also perform compression, to reduce the overall delta count, rather like a snapshot (though the original history may still be stored elsewhere)
