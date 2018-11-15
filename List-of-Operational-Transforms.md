@@ -62,6 +62,7 @@ graph = {
 };
 
 child.a.signal -> child.nodes.a.nodes.signal
+loop over child.nodes
 ```
 
 ```javascript
@@ -94,6 +95,9 @@ graph = {
   ...
 }
 
+
+child.a.signal -> (unchanged)
+loop over child.nodes has to avoid "_kind", "_attrs", etc.
 ```
 
 Can translate from/to the above and below:
