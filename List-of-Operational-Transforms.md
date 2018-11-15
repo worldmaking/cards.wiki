@@ -105,31 +105,31 @@ is g.a.signal an outlet? check g.a.signal._kind == "outlet"
 graph = {
   nodes: {
     a: { 
-      _tags: { pos:[10,10], kind:"noise", }, 
-      signal: { _kind:"outlet", _tags:{} } 
+      _props: { pos:[10,10], kind:"noise", }, 
+      signal: { _kind:"outlet", _props:{} } 
     },
     b: { 
-      _tags: { pos:[10,50], _kind:"dac", }, 
-      source: { _kind:"inlet", _tags:{} } 
+      _props: { pos:[10,50], kind:"dac", }, 
+      source: { _kind:"inlet", _props:{} } 
     },
-    g: {
-      _tags: { pos: [10, 10], _kind: "group", },
+    child: {
+      _props: { pos: [10, 10], kind: "group", },
       a: { 
-        _tags: { pos:[10,10], _kind:"noise" },
-        signal: { _kind:"outlet", _tags:{} } 
+        _props: { pos:[10,10], kind:"noise" },
+        signal: { _kind:"outlet", _props:{} } 
       },
     },
   },
   arcs: [  
     ["a.signal", "b.source" ],
-    ["g.a.signal", "b.source" ],
+    ["child.a.signal", "b.source" ],
   ]
   ...
 }
 
 child.a.signal -> (unchanged)
-loop over child.nodes has to avoid "_tags"
-is g.a.signal an outlet? check g.a.signal._tags.kind == "outlet"
+loop over child.nodes has to avoid "_props"
+is child.a.signal an outlet? check child.a.signal._props == "outlet"
 
 ```
 
