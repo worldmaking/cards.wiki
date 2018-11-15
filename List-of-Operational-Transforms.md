@@ -54,7 +54,7 @@ graph = {
       nodes: {
         a: { pos:[10, 10], kind:"beep", attrs:{}, nodes:{ signal:{ kind:"outlet" } } },
       },
-      arcs: [],
+      /*arcs: [],*/
     }
   },
   arcs: [
@@ -85,7 +85,7 @@ graph = {
     g: {
       _kind: "group",
       _attrs: { pos: [10, 10], },
-      _arcs: [],?
+      /*_arcs: [],*/
       a: { 
         _kind:"noise", 
         _attrs: { pos:[10,10], _attrs:{} },
@@ -117,7 +117,7 @@ graph = {
       source: { _kind:"inlet", _props:{} } 
     },
     child: {
-      _props: { pos: [10, 10], kind: "group", arcs:[]? },
+      _props: { pos: [10, 10], kind: "group", /*arcs: [],*/ },
       a: { 
         _props: { pos:[10,10], kind:"noise" },
         signal: { _kind:"outlet", _props:{} } 
