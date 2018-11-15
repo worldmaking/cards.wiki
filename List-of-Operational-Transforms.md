@@ -63,6 +63,7 @@ graph = {
 
 child.a.signal -> child.nodes.a.nodes.signal
 loop over child.nodes
+is child.a.signal an outlet? check child.nodes.a.nodes.signal.kind == "outlet"
 ```
 
 ```javascript
@@ -97,7 +98,8 @@ graph = {
 
 
 child.a.signal -> (unchanged)
-loop over child.nodes has to avoid "_kind", "_attrs", etc.
+loop over child.nodes has to avoid anything starting with "_"
+is g.a.signal an outlet? check g.a.signal._kind == "outlet"
 
 
 graph = {
@@ -124,6 +126,11 @@ graph = {
   ]
   ...
 }
+
+child.a.signal -> (unchanged)
+loop over child.nodes has to avoid "_tags"
+is g.a.signal an outlet? check g.a.signal._tags.kind == "outlet"
+
 ```
 
 Can translate from/to the above and below:
