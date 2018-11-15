@@ -41,71 +41,6 @@ Schema of a graph:
 - set of arcs (from-path, to-path)
 
 ```javascript
-// data representation of a graph for the sake of rendering etc. convenience
-graph = {
-  nodes: {
-    a: { pos:[10, 10], kind:"noise", attrs:{}, nodes:{ signal:{ kind:"outlet" } } },
-    b: { pos:[10, 50], kind:"dac", attrs:{}, nodes:{ source:{ kind:"inlet" } } },
-    // sub-group:
-    child: {
-      pos: [50, 50], 
-      kind:"group", 
-      attrs: {},
-      nodes: {
-        a: { pos:[10, 10], kind:"beep", attrs:{}, nodes:{ signal:{ kind:"outlet" } } },
-      },
-      /*arcs: [],*/
-    }
-  },
-  arcs: [
-    // from, to (, attrs?)
-    ["a.signal", "b.source"],
-    ["child.a.signal", "b.source"]
-  ]
-};
-
-child.a.signal -> child.nodes.a.nodes.signal
-loop over child.nodes
-is child.a.signal an outlet? check child.nodes.a.nodes.signal.kind == "outlet"
-```
-
-```javascript
-graph = {
-  nodes: {
-    a: { 
-      _kind:"noise", 
-      _attrs: { pos:[10,10], }, 
-      signal: { _kind:"outlet", _attrs:{} } 
-    },
-    b: { 
-      _kind:"dac", 
-      _attrs: { pos:[10,50], }, 
-      source: { _kind:"inlet", _attrs:{} } 
-    },
-    g: {
-      _kind: "group",
-      _attrs: { pos: [10, 10], },
-      /*_arcs: [],*/
-      a: { 
-        _kind:"noise", 
-        _attrs: { pos:[10,10], _attrs:{} },
-        signal: { _kind:"outlet", _attrs:{} } 
-      },
-    },
-  },
-  arcs: [  
-    ["a.signal", "b.source" ],
-    ["g.a.signal", "b.source" ],
-  ]
-  ...
-}
-
-
-child.a.signal -> (unchanged)
-loop over child.nodes has to avoid anything starting with "_"
-is g.a.signal an outlet? check g.a.signal._kind == "outlet"
-
-
 graph = {
   nodes: {
     a: { 
@@ -174,3 +109,75 @@ Conflicts that the system should properly resolve:
    - repath arcs when changing what the root of the graph is (e.g. copying a section of a subgroup)
 
 - A compose() of two or more deltas might also perform compression, to reduce the overall delta count, rather like a snapshot (though the original history may still be stored elsewhere)
+
+
+----
+
+Other structures we considered
+
+
+```javascript
+// data representation of a graph for the sake of rendering etc. convenience
+graph = {
+  nodes: {
+    a: { pos:[10, 10], kind:"noise", attrs:{}, nodes:{ signal:{ kind:"outlet" } } },
+    b: { pos:[10, 50], kind:"dac", attrs:{}, nodes:{ source:{ kind:"inlet" } } },
+    // sub-group:
+    child: {
+      pos: [50, 50], 
+      kind:"group", 
+      attrs: {},
+      nodes: {
+        a: { pos:[10, 10], kind:"beep", attrs:{}, nodes:{ signal:{ kind:"outlet" } } },
+      },
+      /*arcs: [],*/
+    }
+  },
+  arcs: [
+    // from, to (, attrs?)
+    ["a.signal", "b.source"],
+    ["child.a.signal", "b.source"]
+  ]
+};
+
+child.a.signal -> child.nodes.a.nodes.signal
+loop over child.nodes
+is child.a.signal an outlet? check child.nodes.a.nodes.signal.kind == "outlet"
+```
+
+```javascript
+graph = {
+  nodes: {
+    a: { 
+      _kind:"noise", 
+      _attrs: { pos:[10,10], }, 
+      signal: { _kind:"outlet", _attrs:{} } 
+    },
+    b: { 
+      _kind:"dac", 
+      _attrs: { pos:[10,50], }, 
+      source: { _kind:"inlet", _attrs:{} } 
+    },
+    g: {
+      _kind: "group",
+      _attrs: { pos: [10, 10], },
+      /*_arcs: [],*/
+      a: { 
+        _kind:"noise", 
+        _attrs: { pos:[10,10], _attrs:{} },
+        signal: { _kind:"outlet", _attrs:{} } 
+      },
+    },
+  },
+  arcs: [  
+    ["a.signal", "b.source" ],
+    ["g.a.signal", "b.source" ],
+  ]
+  ...
+}
+
+
+child.a.signal -> (unchanged)
+loop over child.nodes has to avoid anything starting with "_"
+is g.a.signal an outlet? check g.a.signal._kind == "outlet"
+```
