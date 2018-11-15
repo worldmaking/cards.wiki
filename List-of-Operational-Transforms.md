@@ -36,9 +36,9 @@ References:
 - https://github.com/ottypes/docs
 - https://github.com/ottypes/json0
 
-Schema of a graph
-- list of nodes (path, position, attrs)
-- list of arcs (from-path, to-path)
+Schema of a graph:
+- tree of nodes (with properties)
+- set of arcs (from-path, to-path)
 
 ```javascript
 // data representation of a graph for the sake of rendering etc. convenience
