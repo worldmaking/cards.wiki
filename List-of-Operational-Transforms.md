@@ -98,6 +98,32 @@ graph = {
 
 child.a.signal -> (unchanged)
 loop over child.nodes has to avoid "_kind", "_attrs", etc.
+
+
+graph = {
+  nodes: {
+    a: { 
+      _tags: { pos:[10,10], kind:"noise", }, 
+      signal: { _kind:"outlet", _tags:{} } 
+    },
+    b: { 
+      _tags: { pos:[10,50], _kind:"dac", }, 
+      source: { _kind:"inlet", _tags:{} } 
+    },
+    g: {
+      _tags: { pos: [10, 10], _kind: "group", },
+      a: { 
+        _tags: { pos:[10,10], _kind:"noise" },
+        signal: { _kind:"outlet", _tags:{} } 
+      },
+    },
+  },
+  arcs: [  
+    ["a.signal", "b.source" ],
+    ["g.a.signal", "b.source" ],
+  ]
+  ...
+}
 ```
 
 Can translate from/to the above and below:
