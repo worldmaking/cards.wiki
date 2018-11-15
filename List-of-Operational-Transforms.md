@@ -81,6 +81,8 @@ deltas = [
   [
     { op:"newnode", path:"a", kind:"noise", pos:[10,10] }, 
     { op:"newnode", path:"a.signal", kind:"outlet" }, 
+  ],
+  [
     { op:"newnode", path:"b", kind:"dac", pos:[10,50] },
     { op:"newnode", path:"b.source", kind:"inlet" }, 
   ],
