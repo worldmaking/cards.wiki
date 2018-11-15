@@ -57,9 +57,44 @@ graph = {
   arcs: [
     // from, to (, attrs?)
     ["a", "b"],
-    ["child/a", "b"]
+    ["child.a", "b"]
   ]
 };
+```
+
+```javascript
+graph = {
+  nodes: {
+    a: { 
+      _kind:"noise", 
+      _attrs: { pos:[10,10], }, 
+      signal: { _kind:"outlet", _attrs:{} } 
+    },
+    b: { 
+      _kind:"dac", 
+      _attrs: { pos:[10,50], }, 
+      source: { _kind:"inlet", _attrs:{} } 
+    },
+    g: {
+      _kind: "group",
+      _attrs: { pos: [10, 10], },
+      a: { 
+        _kind:"noise", 
+        _attrs: { pos:[10,10], _attrs:{} },
+        signal: { _kind:"outlet", _attrs:{} } 
+      },
+    },
+  },
+  arcs: [  
+    ["a.signal", "b.source" ],
+    ["g.a.signal", "b.source" ],
+  ]
+  ...
+}
+
+graph.nodes.g.a instead of graph.nodes.g.nodes.a
+graph.nodes.g.attrs.pos
+graph.nodes.g.a.attrs.pos
 ```
 
 Can translate from/to the above and below:
@@ -71,8 +106,8 @@ deltas = [
   [{ op:"newnode", path:"a", kind:"noise", pos:[10,10] }, { op:"newnode", path:"b", kind:"dac", pos:[10,50] }],
   { op:"connect", paths: ["a", "b"] },
   { op:"newgroup", path:"child", pos:[50,50] },
-  { op:"newnode", path:"child/a", kind:"beep", pos:[10,10] },
-  { op:"connect", paths: ["child/a", "b"] }
+  { op:"newnode", path:"child.a", kind:"beep", pos:[10,10] },
+  { op:"connect", paths: ["child.a", "b"] }
 ];
 ```
 
