@@ -171,5 +171,6 @@ Conflicts that the system should properly resolve:
    - both import same lib (just keep one)
    - remove lib might invalidate use of ops in another
    - redefine abstraction may invalidate use of abstraction in another
+   - repath arcs when changing what the root of the graph is (e.g. copying a section of a subgroup)
 
 - A compose() of two or more deltas might also perform compression, to reduce the overall delta count, rather like a snapshot (though the original history may still be stored elsewhere)
