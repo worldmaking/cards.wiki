@@ -95,6 +95,10 @@ graph = {
 graph.nodes.g.a instead of graph.nodes.g.nodes.a
 graph.nodes.g.attrs.pos
 graph.nodes.g.a.attrs.pos
+
+// more compressed format:
+a: [ "noise", { pos... }, outlet... ]
+g: [ "group", { pos...}, children... ]
 ```
 
 Can translate from/to the above and below:
