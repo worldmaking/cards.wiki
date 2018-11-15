@@ -129,7 +129,7 @@ graph = {
 
 child.a.signal -> (unchanged)
 loop over child.nodes has to avoid "_props"
-is child.a.signal an outlet? check child.a.signal._props == "outlet"
+is child.a.signal an outlet? check child.a.signal._props.kind == "outlet"
 
 ```
 
