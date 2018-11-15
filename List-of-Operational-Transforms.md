@@ -44,20 +44,20 @@ Schema of a graph
 // data representation of a graph for the sake of rendering etc. convenience
 graph = {
   nodes: {
-    a: { pos:[10, 10], kind:"noise", attrs:{} },
-    b: { pos:[10, 50], kind:"dac", attrs:{} },
+    a: { pos:[10, 10], kind:"noise", attrs:{}, nodes:{ signal:{ kind:"outlet" } } },
+    b: { pos:[10, 50], kind:"dac", attrs:{}, nodes:{ source:{ kind:"inlet" } } },
     // sub-group:
     child: {
       pos: [50, 50], kind:"group", attrs: {},
       nodes: {
-        a: { pos:[10, 10], kind:"beep", attrs:{} },
+        a: { pos:[10, 10], kind:"beep", attrs:{}, nodes:{ signal:{ kind:"outlet" } } },
       },
     }
   },
   arcs: [
     // from, to (, attrs?)
-    ["a", "b"],
-    ["child.a", "b"]
+    ["a.signal", "b.source"],
+    ["child.a.signal", "b.source"]
   ]
 };
 ```
