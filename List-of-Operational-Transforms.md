@@ -1,8 +1,8 @@
 Minimal set of deltas / inverted deltas:
 - `[]` a list of operations defines a sequence / inverse is reverse order and invert each item
-- `newnode` / `delnode`
-- `connect` / `disconnect`
-- `movenode` (transformation of pos, orientation, scale?) / movenode (inverse transformation)
+- `newnode` (path, properties) / `delnode` (path, properties)
+- `connect` (paths) / `disconnect` (paths)
+- `movenode` (transformation of position, orientation, scale?) / `movenode` (inverse transformation)
 
 System deltas:
 - repath { oldpath, newpath }
