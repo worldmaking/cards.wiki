@@ -1,12 +1,12 @@
-Minimal set of edit deltas:
-- new (op, funcall) / del 
-- move obj [t, r, s] / unmove
-- connect / disconnect
+Minimal set of deltas / inverted deltas:
+- `[]` a list of operations defines a sequence / inverse is reverse order and invert each item
+- `newnode` / `delnode`
+- `connect` / `disconnect`
+- `movenode` (transformation of pos, orientation, scale?) / movenode (inverse transformation)
 
 System deltas:
-- sequence (just a list of operations)
 - repath { oldpath, newpath }
-- uniquify used names constistently (e.g. when pasting a copy of a scene)
+- uniquify used names consistently (e.g. when pasting a copy of a scene)
 - snapshot { copy of current graph, previous history ref? }
 
 More edit deltas to implement later:
