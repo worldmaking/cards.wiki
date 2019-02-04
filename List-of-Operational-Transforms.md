@@ -30,6 +30,15 @@ Personal history data
 - database of copies
 - thinking-process-edits, e.g. browsing library
 
+---
+
+For every new operation added to the list, it needs to supply:
+- how to apply the operation to a graph
+- how to invert the operation
+- how to rebase the operation with respect all existing operations
+
+---
+
 References:
 - https://github.com/JoshData/jot
 - https://github.com/quilljs/delta
