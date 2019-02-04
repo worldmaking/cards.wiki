@@ -37,8 +37,10 @@ References:
 - https://github.com/ottypes/json0
 
 Schema of a graph:
-- tree of nodes (with properties)
-- set of arcs (from-path, to-path)
+- tree of nodes
+   - each node is a set of child nodes, plus a set of properties
+- set of arcs 
+   - each arc is a pair of [from-path, to-path]
 
 ```javascript
 graph = {
